@@ -55,13 +55,13 @@ export function Navbar() {
         {/* Right Login / Get Started - Desktop Only */}
         <div className="hidden lg:flex flex-1 justify-end items-center gap-4">
           <Link 
-            href="https://app.wyrefy.com/login" 
+            href="https://app.wyrefy.io/login"
             className="text-sm font-bold tracking-wide text-slate-500 hover:text-[#6836E1] hover:-translate-y-0.5 hover:scale-105 transition-all duration-300 inline-block"
           >
             Login
           </Link>
           <Link
-            href="https://app.wyrefy.com/signup"
+            href="https://app.wyrefy.io/signup"
             className="px-6 py-2.5 rounded-full text-sm font-bold shadow-sm hover:-translate-y-0.5 hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 bg-slate-900 text-white hover:bg-[#6836E1]"
           >
             Book A Demo
@@ -106,14 +106,14 @@ export function Navbar() {
               <div className="h-px w-full bg-slate-100 my-2" />
               
               <Link 
-                href="https://app.wyrefy.com/login" 
+                href="https://app.wyrefy.io/login"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="text-lg font-bold tracking-wide text-slate-700 hover:text-[#6836E1] transition-colors"
               >
                 Login
               </Link>
               <Link
-                href="https://app.wyrefy.com/signup"
+                href="https://app.wyrefy.io/signup"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full text-center px-6 py-4 rounded-xl text-base font-bold shadow-sm active:scale-95 transition-all duration-300 bg-slate-900 text-white hover:bg-[#6836E1]"
               >

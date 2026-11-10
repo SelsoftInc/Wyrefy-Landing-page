@@ -5,7 +5,7 @@ export const metadata = {
   title: "Contact Us",
   description: "Get in touch with the Wyrefy team to learn more about our enterprise solutions.",
   alternates: {
-    canonical: "https://wyrefy.com/contact",
+    canonical: "https://wyrefy.io/contact",
   },
 };
 

@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
     ],
-    sitemap: "https://wyrefy.com/sitemap.xml",
-    host: "https://wyrefy.com",
+    sitemap: "https://wyrefy.io/sitemap.xml",
+    host: "https://wyrefy.io",
   };
 }

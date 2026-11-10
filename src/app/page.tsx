@@ -10,7 +10,7 @@ import { ScrollToTop } from "@/src/features/landing/components/ScrollToTop";
 import { AppLoading } from "@/src/components/ui/loading-states";
 
 const handleAction = () => {
-  window.location.href = "https://app.wyrefy.com/signup";
+  window.location.href = "https://app.wyrefy.io/signup";
 };
 
 function selectPlan(slug: string) {
@@ -18,7 +18,7 @@ function selectPlan(slug: string) {
     window.location.href = "/contact";
     return;
   }
-  window.location.href = `https://app.wyrefy.com/signup?plan=${slug}`;
+  window.location.href = `https://app.wyrefy.io/signup?plan=${slug}`;
 }
 
 export default function Home() {
@@ -55,9 +55,9 @@ export default function Home() {
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "@id": "https://wyrefy.com/#software",
+        "@id": "https://wyrefy.io/#software",
         "name": "Wyrefy",
-        "url": "https://wyrefy.com",
+        "url": "https://wyrefy.io",
         "description": "Wyrefy is an autonomous AI workspace that turns Figma designs and project context into live, production-grade applications.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Web",
@@ -73,15 +73,15 @@ export default function Home() {
           "name": "Selsoft Inc",
           "url": "https://selsoftinc.com",
         },
-        "image": "https://wyrefy.com/og-image.png",
-        "screenshot": "https://wyrefy.com/og-image.png",
+        "image": "https://wyrefy.io/og-image.png",
+        "screenshot": "https://wyrefy.io/og-image.png",
       },
       {
         "@type": "Organization",
         "@id": "https://selsoftinc.com/#organization",
         "name": "Selsoft Inc",
         "url": "https://selsoftinc.com",
-        "logo": "https://wyrefy.com/selsoftinc_black.png",
+        "logo": "https://wyrefy.io/selsoftinc_black.png",
         "sameAs": [
           "https://twitter.com/wyrefy",
           "https://linkedin.com/company/selsoft-inc",
@@ -94,8 +94,8 @@ export default function Home() {
       },
       {
         "@type": "WebSite",
-        "@id": "https://wyrefy.com/#website",
-        "url": "https://wyrefy.com",
+        "@id": "https://wyrefy.io/#website",
+        "url": "https://wyrefy.io",
         "name": "Wyrefy",
         "description": "Autonomous AI Frontend Workspace",
         "publisher": {
@@ -105,7 +105,7 @@ export default function Home() {
           "@type": "SearchAction",
           "target": {
             "@type": "EntryPoint",
-            "urlTemplate": "https://wyrefy.com/?q={search_term_string}",
+            "urlTemplate": "https://wyrefy.io/?q={search_term_string}",
           },
           "query-input": "required name=search_term_string",
         },

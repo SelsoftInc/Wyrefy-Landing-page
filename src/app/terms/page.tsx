@@ -4,7 +4,7 @@ export const metadata = {
   title: "Terms & Conditions",
   description: "Read the terms and conditions for using the Wyrefy platform safely, securely, and lawfully.",
   alternates: {
-    canonical: "https://wyrefy.com/terms",
+    canonical: "https://wyrefy.io/terms",
   },
 };
 

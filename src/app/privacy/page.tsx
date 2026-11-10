@@ -4,7 +4,7 @@ export const metadata = {
   title: "Privacy Policy",
   description: "Read about how Wyrefy collects, processes, and protects your account and usage information securely.",
   alternates: {
-    canonical: "https://wyrefy.com/privacy",
+    canonical: "https://wyrefy.io/privacy",
   },
 };
 

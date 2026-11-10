@@ -4,7 +4,7 @@ export const metadata = {
   title: "Security",
   description: "Learn about how Wyrefy secures your data, sandboxes, and integrations.",
   alternates: {
-    canonical: "https://wyrefy.com/security",
+    canonical: "https://wyrefy.io/security",
   },
 };
 

@@ -24,7 +24,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://wyrefy.com"),
+  metadataBase: new URL("https://wyrefy.io"),
   title: {
     default: "Wyrefy | Autonomous AI Frontend Workspace",
     template: "%s | Wyrefy",
@@ -46,12 +46,12 @@ export const metadata: Metadata = {
   creator: "Selsoft Inc",
   publisher: "Selsoft Inc",
   alternates: {
-    canonical: "https://wyrefy.com",
+    canonical: "https://wyrefy.io",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://wyrefy.com",
+    url: "https://wyrefy.io",
     title: "Wyrefy | Autonomous AI Frontend Workspace",
     description: "Wyrefy is an autonomous AI workspace that turns Figma designs and project context into live, production-grade applications.",
     siteName: "Wyrefy",

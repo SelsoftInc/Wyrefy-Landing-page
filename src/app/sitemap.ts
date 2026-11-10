@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://wyrefy.com";
+const BASE_URL = "https://wyrefy.io";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
