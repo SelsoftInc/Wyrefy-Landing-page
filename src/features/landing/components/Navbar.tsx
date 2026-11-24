@@ -8,8 +8,8 @@ import { AnimatePresence, LazyMotion, domAnimation, m as motion } from "motion/r
 
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
-  { label: "Feature", href: "#features" },
-  { label: "Pricing", href: "#pricing" },
+  { label: "Feature", href: "/#features" },
+  { label: "Pricing", href: "/#pricing" },
   { label: "Contact", href: "/contact" },
 ];
 

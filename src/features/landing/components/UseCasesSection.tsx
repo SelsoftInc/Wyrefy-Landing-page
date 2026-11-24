@@ -5,15 +5,6 @@ import Image from "next/image";
 import { FolderPlus, UploadCloud, Bot, MonitorPlay } from "lucide-react";
 import { LazyMotion, domAnimation, m as motion } from "motion/react";
 
-/* ─────────────── Tech stack data ─────────────── */
-const techStack = [
-  { name: "Figma",   iconSrc: "/features_icon/figma.svg"   },
-  { name: "Next.js", iconSrc: "/features_icon/nextjs.svg"  },
-  { name: "React",   iconSrc: "/features_icon/react.svg"   },
-  { name: "Angular", iconSrc: "/features_icon/angular.svg" },
-  { name: "Vue",     iconSrc: "/features_icon/vue-js.svg"  },
-] as const;
-
 /* ─────────────── Step data ─────────────── */
 const steps = [
   {
@@ -232,27 +223,6 @@ export function UseCasesSection() {
         .dash-active   { animation: dash-flow 1.0s linear infinite; }
         .dash-inactive { animation: dash-flow 3.2s linear infinite; }
       `}</style>
-
-      {/* ── Tech Stack (Fixed Grid) ── */}
-      <div className="w-full bg-[#0A0A0C] py-20 border-b border-white/5 flex flex-col items-center select-none">
-        <span className="text-[9px] md:text-[10px] font-extrabold uppercase tracking-[0.25em] text-slate-500/80 text-center mb-12 px-6">
-          Works with your favorite technologies
-        </span>
-        <div className="w-full max-w-5xl mx-auto px-4">
-          <div className="flex flex-wrap justify-center gap-10 md:gap-16 items-center w-full">
-            {techStack.map((tech, idx) => (
-              <div key={`${tech.name}-${idx}`} className="flex items-center gap-3 shrink-0 hover:scale-110 transition-transform duration-300 select-none">
-                <Image src={tech.iconSrc} alt={tech.name} width={40} height={40}
-                  className={`w-8 h-8 md:w-10 md:h-10 object-contain pointer-events-none ${tech.name === "Next.js" ? "invert" : ""}`}
-                  unoptimized />
-                <span className="text-lg md:text-2xl font-extrabold text-white tracking-wide pointer-events-none">
-                  {tech.name}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
 
       {/* ── How It Works ── */}
       <section className="relative w-full px-4 sm:px-6 py-28 bg-white text-slate-800 bg-[radial-gradient(#cbd5e1_1.5px,transparent_1.5px)] bg-[size:24px_24px]" id="use-cases">
