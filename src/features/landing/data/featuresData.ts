@@ -30,6 +30,7 @@ export interface FeatureDetail {
     isBuildValidate?: boolean;
     isGithubGitlab?: boolean;
     isJiraAutomation?: boolean;
+    isAppIntegration?: boolean;
   };
 }
 
@@ -203,116 +204,60 @@ export const FEATURES_DATA: FeatureDetail[] = [
     uiConfig: { isBuildValidate: true },
   },
   {
-    slug: "github-gitlab",
-    title: "GitHub & GitLab Integration",
-    headline: "Two-way Git sync with automated PR reviews",
-    subtitle: "Repository · PR · Review · Merge",
-    badge: "Version Control",
-    actionText: "See Git & PR automation",
+    slug: "app-integration",
+    title: "App Integration",
+    headline: "Connect external apps and work seamlessly",
+    subtitle: "Connect · Sync · Work · Deliver",
+    badge: "App Integration",
+    actionText: "Explore app integration",
     shortDescription:
-      "Seamless version control with automated PR creation, branch sync, and reviews.",
-    keyHighlight: "Sync code with GitHub and GitLab with automated branches and pull requests.",
+      "External apps can be connected and worked on directly within your unified workspace.",
+    keyHighlight: "Connect external apps so your team can work across tools in one place.",
     simpleExplanation:
-      "Keep your existing Git review process. Wyrefy branches off main, generates descriptive commit messages, and opens rich pull requests ready for team review.",
+      "External apps can be connected and worked on seamlessly inside Wyrefy. Sync workflows, manage updates, and collaborate without switching context.",
     benefits: [
       {
-        title: "Seamless 2-Way Sync",
-        description: "Pull updates from your repo or push AI commits directly to your remote branch.",
+        title: "Connect External Apps",
+        description: "Link external apps directly into your workspace with simple, guided setup.",
       },
       {
-        title: "Automated PR Summaries",
-        description: "Pull requests include clear Markdown summaries and interactive live preview links.",
+        title: "Work in One Place",
+        description: "Access and work with connected external apps without leaving your workflow.",
       },
       {
-        title: "Respects Team Rules",
-        description: "Works with branch protection rules, required reviews, and merge approvals.",
+        title: "Real-Time Sync",
+        description: "Keep tasks, changes, and status updates synchronized automatically across connected tools.",
       },
       {
-        title: "Merge Conflict Help",
-        description: "Assists in identifying and resolving merge conflicts before opening PRs.",
+        title: "Flexible & Open",
+        description: "Built to work with the external apps your team relies on—with zero platform lock-in.",
       },
     ],
     workflowSteps: [
       {
         step: "01",
-        title: "Connect Repo",
-        description: "Link your GitHub or GitLab repository with one click.",
+        title: "Connect App",
+        description: "Link an external app to your Wyrefy workspace in one click.",
       },
       {
         step: "02",
-        title: "Auto Branch",
-        description: "Wyrefy creates a clean branch and applies organized commits.",
+        title: "Sync & Work",
+        description: "Work directly with your connected external app inside the unified workspace.",
       },
       {
         step: "03",
-        title: "Submit PR",
-        description: "A complete pull request is opened on your remote for review.",
+        title: "Deliver Updates",
+        description: "Completed work and updates sync back to your connected external app automatically.",
       },
     ],
     stats: [
-      { label: "Platforms", value: "GitHub & GitLab" },
-      { label: "PR Creation", value: "Instant" },
-      { label: "Overhead", value: "Zero" },
-    ],
-    accentColor: "from-orange-400 to-amber-500",
-    iconName: "GitPullRequest",
-    uiConfig: { isGithubGitlab: true },
-  },
-  {
-    slug: "jira-ai-automation",
-    title: "Jira AI Automation",
-    headline: "Automate Jira fixes across any technology",
-    subtitle: "Issue → AI → Fix → Test → PR",
-    badge: "Jira Automation",
-    actionText: "Explore Jira automation",
-    shortDescription:
-      "Turn Jira backlog tickets into tested code and pull requests across any technology stack.",
-    keyHighlight: "Turn Jira bug reports directly into tested pull requests across any technology.",
-    simpleExplanation:
-      "Connect your Jira board to resolve routine tasks faster. The AI understands the issue, develops the fix across any technology, validates with tests, and submits the pull request.",
-    benefits: [
-      {
-        title: "Develop with Any Tech",
-        description: "Resolves tickets across any frontend, backend, or database stack seamlessly.",
-      },
-      {
-        title: "Ticket-to-PR Pipeline",
-        description: "Parses bug reproduction steps and acceptance criteria to construct the fix.",
-      },
-      {
-        title: "Automatic Jira Updates",
-        description: "Posts comments, commit links, and PR status directly on the Jira ticket.",
-      },
-      {
-        title: "Developer Oversight",
-        description: "Engineers review and approve every PR before anything is merged.",
-      },
-    ],
-    workflowSteps: [
-      {
-        step: "01",
-        title: "Pick Issue",
-        description: "Assign or tag a Jira ticket for AI resolution.",
-      },
-      {
-        step: "02",
-        title: "AI Resolves",
-        description: "The agent writes the code fix and runs test suites to verify.",
-      },
-      {
-        step: "03",
-        title: "PR & Update",
-        description: "PR is opened and the Jira ticket moves to 'Ready for Review'.",
-      },
-    ],
-    stats: [
-      { label: "Resolution", value: "80% Faster" },
-      { label: "Jira Support", value: "Cloud & Server" },
-      { label: "PR Linking", value: "Automatic" },
+      { label: "Compatibility", value: "External Apps" },
+      { label: "Sync", value: "Real-Time" },
+      { label: "Setup", value: "One-Click" },
     ],
     accentColor: "from-blue-600 to-indigo-600",
-    iconName: "Workflow",
-    uiConfig: { isJiraAutomation: true },
+    iconName: "Plug",
+    uiConfig: { isAppIntegration: true },
   },
   {
     slug: "deployment",

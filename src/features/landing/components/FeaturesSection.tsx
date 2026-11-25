@@ -6,8 +6,7 @@ import {
   Cloud,
   BrainCircuit,
   CheckCircle2,
-  GitPullRequest,
-  Workflow,
+  Plug,
   Rocket,
 } from "lucide-react";
 import { FEATURES_DATA } from "../data/featuresData";
@@ -17,8 +16,7 @@ export function FeaturesSection() {
     "cloud-sandbox": <Cloud className="w-5 h-5" strokeWidth={1.75} />,
     "ai-development": <BrainCircuit className="w-5 h-5" strokeWidth={1.75} />,
     "build-validate": <CheckCircle2 className="w-5 h-5" strokeWidth={1.75} />,
-    "github-gitlab": <GitPullRequest className="w-5 h-5" strokeWidth={1.75} />,
-    "jira-ai-automation": <Workflow className="w-5 h-5" strokeWidth={1.75} />,
+    "app-integration": <Plug className="w-5 h-5" strokeWidth={1.75} />,
     deployment: <Rocket className="w-5 h-5" strokeWidth={1.75} />,
   };
 

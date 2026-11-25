@@ -10,10 +10,8 @@ export const metadata = {
 
 export default function SecurityPage() {
   return (
-    <div className="min-h-screen relative bg-[#FAF9FD] text-slate-900 antialiased flex flex-col pt-32">
-      <div className="fixed top-0 left-0 right-0 z-50">
-        <Navbar />
-      </div>
+    <div className="min-h-screen relative bg-[#FAF9FD] text-slate-900 antialiased flex flex-col">
+      <Navbar />
 
       <main className="page-motion overflow-x-hidden flex-1 relative z-10">
         <div className="max-w-[1160px] mx-auto px-6 py-12 w-full flex-1">

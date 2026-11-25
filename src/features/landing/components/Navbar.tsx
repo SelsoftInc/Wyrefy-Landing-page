@@ -18,112 +18,116 @@ export function Navbar() {
 
   return (
     <LazyMotion features={domAnimation}>
-    <>
-      <nav className="w-full flex items-center py-4 select-none px-6 bg-white border-b border-slate-100 relative z-50">
-        {/* Left Selsoft Logo */}
-        <div className="flex-1 flex justify-start">
-          <Link 
-            href="https://selsoftinc.com" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="inline-flex items-center transition-opacity hover:opacity-80"
-          >
-            <Image 
-              src="/selsoftinc_black.png" 
-              alt="Selsoft Inc" 
-              width={170} 
-              height={50} 
-              className="h-10 md:h-12 w-auto object-contain" 
-              unoptimized
-            />
-          </Link>
-        </div>
-
-        {/* Middle Navigation Links - Desktop Only */}
-        <div className="hidden lg:flex items-center justify-center gap-8">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="text-sm font-bold tracking-wide text-slate-500 hover:text-[#6836E1] hover:-translate-y-0.5 hover:scale-105 transition-all duration-300 inline-block"
+      <header className="sticky top-0 left-0 right-0 z-50 w-full select-none bg-white/80 backdrop-blur-md border-b border-slate-100/80 transition-all shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
+        <nav className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-4 flex items-center justify-between">
+          {/* Left Brand: Wyrefy logo + Brand Name */}
+          <div className="flex items-center gap-3">
+            <Link 
+              href="/"
+              className="inline-flex items-center gap-2.5 transition-transform hover:scale-[1.02]"
             >
-              {item.label}
+              <div className="w-7 h-7 flex items-center justify-center">
+                <Image 
+                  src="/black_wyrefy_logo.png" 
+                  alt="Wyrefy" 
+                  width={32} 
+                  height={32} 
+                  className="w-full h-full object-contain" 
+                  priority
+                  unoptimized
+                />
+              </div>
+              <span className="text-xl font-bold tracking-tight text-slate-900">
+                Wyrefy
+              </span>
             </Link>
-          ))}
-        </div>
+          </div>
 
-        {/* Right Login / Get Started - Desktop Only */}
-        <div className="hidden lg:flex flex-1 justify-end items-center gap-4">
-          <Link 
-            href="https://app.wyrefy.io/login"
-            className="text-sm font-bold tracking-wide text-slate-500 hover:text-[#6836E1] hover:-translate-y-0.5 hover:scale-105 transition-all duration-300 inline-block"
-          >
-            Login
-          </Link>
-          <Link
-            href="https://app.wyrefy.io/signup"
-            className="px-6 py-2.5 rounded-full text-sm font-bold shadow-sm hover:-translate-y-0.5 hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 bg-slate-900 text-white hover:bg-[#6836E1]"
-          >
-            Book A Demo
-          </Link>
-        </div>
-
-        {/* Mobile Hamburger Icon */}
-        <div className="flex lg:hidden flex-1 justify-end">
-          <button
-            type="button"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 text-slate-600 hover:text-[#6836E1] transition-colors focus:outline-none"
-            aria-label="Toggle mobile menu"
-          >
-            {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile Menu Dropdown */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden absolute top-[73px] left-0 right-0 bg-white border-b border-slate-100 shadow-xl overflow-hidden z-40"
-          >
-            <div className="flex flex-col px-6 py-6 gap-6">
-              {NAV_ITEMS.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-lg font-bold tracking-wide text-slate-700 hover:text-[#6836E1] transition-colors"
-                >
-                  {item.label}
-                </Link>
-              ))}
-              
-              <div className="h-px w-full bg-slate-100 my-2" />
-              
-              <Link 
-                href="https://app.wyrefy.io/login"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-lg font-bold tracking-wide text-slate-700 hover:text-[#6836E1] transition-colors"
-              >
-                Login
-              </Link>
+          {/* Middle Navigation Links - Desktop */}
+          <div className="hidden md:flex items-center gap-8">
+            {NAV_ITEMS.map((item) => (
               <Link
-                href="https://app.wyrefy.io/signup"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full text-center px-6 py-4 rounded-xl text-base font-bold shadow-sm active:scale-95 transition-all duration-300 bg-slate-900 text-white hover:bg-[#6836E1]"
+                key={item.label}
+                href={item.href}
+                className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
               >
-                Book A Demo
+                {item.label}
               </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+            ))}
+          </div>
+
+          {/* Right Action Buttons */}
+          <div className="hidden md:flex items-center gap-6">
+            <Link 
+              href="https://app.wyrefy.io/login"
+              className="text-sm font-medium text-slate-700 hover:text-slate-900 transition-colors"
+            >
+              Sign in
+            </Link>
+            <Link
+              href="https://app.wyrefy.io/signup"
+              className="px-4 py-2 rounded-xl text-sm font-medium border border-slate-300/80 text-slate-800 hover:bg-slate-50 transition-all shadow-sm"
+            >
+              Get demo
+            </Link>
+          </div>
+
+          {/* Mobile Hamburger Icon */}
+          <div className="flex md:hidden">
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="p-2 text-slate-700 hover:text-slate-900 focus:outline-none"
+              aria-label="Toggle navigation menu"
+            >
+              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </nav>
+
+        {/* Mobile Menu Dropdown */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25, ease: "easeInOut" }}
+              className="md:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 px-6 py-5 shadow-lg overflow-hidden"
+            >
+              <div className="flex flex-col gap-4">
+                {NAV_ITEMS.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="text-base font-medium text-slate-800 hover:text-slate-900"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+                
+                <div className="pt-3 border-t border-slate-100 flex flex-col gap-3">
+                  <Link
+                    href="https://app.wyrefy.io/login"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="text-base font-medium text-slate-700"
+                  >
+                    Sign in
+                  </Link>
+                  <Link
+                    href="https://app.wyrefy.io/signup"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="w-full text-center py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white"
+                  >
+                    Get demo
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
     </LazyMotion>
   );
 }

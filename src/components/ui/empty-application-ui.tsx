@@ -2,12 +2,13 @@
 
 import React, { useState } from "react";
 import { BrandLogo } from "@/src/components/ui/brand-logo";
-import { CloudSandboxWorkflow } from "@/src/components/ui/cloud-sandbox-workflow";
+import { CloudSandboxCreationUI } from "@/src/components/ui/cloud-sandbox-creation-ui";
 import { TechnologyFreedomWorkflow } from "@/src/components/ui/technology-freedom-workflow";
 import { AiDevelopmentWorkflow } from "@/src/components/ui/ai-development-workflow";
 import { BuildValidateWorkflow } from "@/src/components/ui/build-validate-workflow";
 import { GithubGitlabWorkflow } from "@/src/components/ui/github-gitlab-workflow";
 import { JiraAiAutomationWorkflow } from "@/src/components/ui/jira-ai-automation-workflow";
+import { AppIntegrationWorkflow } from "@/src/components/ui/app-integration-workflow";
 import {
   LayoutGrid,
   Boxes,
@@ -35,6 +36,7 @@ export interface EmptyApplicationUIProps {
   isBuildValidate?: boolean;
   isGithubGitlab?: boolean;
   isJiraAutomation?: boolean;
+  isAppIntegration?: boolean;
   onComplete?: () => void;
 }
 
@@ -50,6 +52,7 @@ export function EmptyApplicationUI({
   isBuildValidate,
   isGithubGitlab,
   isJiraAutomation,
+  isAppIntegration,
   onComplete,
 }: EmptyApplicationUIProps) {
   const isSandbox = isCloudSandbox || title === "Cloud Sandbox" || badge === "Cloud Sandbox";
@@ -69,6 +72,10 @@ export function EmptyApplicationUI({
     title === "Jira AI Automation" ||
     badge === "Jira Automation" ||
     title?.toLowerCase().includes("jira");
+  const isAppIntegrationFlow =
+    isAppIntegration ||
+    title === "App Integration" ||
+    badge === "App Integration";
 
   const isDeployment =
     title?.toLowerCase().includes("deploy") ||
@@ -84,9 +91,13 @@ export function EmptyApplicationUI({
       : isBuildValidation
       ? "wyrefy.app/build-validate"
       : isGitWorkflow
-      ? "wyrefy.app/github-gitlab"
+      ? title === "App Integration"
+        ? "wyrefy.app/app-integration"
+        : "wyrefy.app/github-gitlab"
       : isJira
       ? "wyrefy.app/jira-automation"
+      : isAppIntegrationFlow
+      ? "wyrefy.app/app-integration"
       : isDeployment
       ? "wyrefy.app/deployment"
       : "wyrefy.app/cloudsandbox"
@@ -101,7 +112,8 @@ export function EmptyApplicationUI({
       isAiDevelopment ||
       isBuildValidation ||
       isGitWorkflow ||
-      isJira;
+      isJira ||
+      isAppIntegrationFlow;
 
     if (!isInteractive) {
       const timer = setTimeout(() => {
@@ -118,6 +130,7 @@ export function EmptyApplicationUI({
     isBuildValidation,
     isGitWorkflow,
     isJira,
+    isAppIntegrationFlow,
   ]);
   return (
     <div className="w-full h-full min-h-0 flex flex-col bg-white/95 border border-slate-200/80 rounded-2xl overflow-hidden shadow-xl shadow-slate-900/5 select-none font-sans text-slate-800">
@@ -158,8 +171,8 @@ export function EmptyApplicationUI({
 
       {/* ── Main Workspace Body ── */}
       <div className="flex-1 flex min-h-0 overflow-hidden bg-slate-50/50">
-        {/* Left Mini Sidebar / Activity Rail (Only on non-sandbox, non-AI, non-BuildValidate, non-Git, and non-Jira preview frames) */}
-        {!isSandbox && !isAiDevelopment && !isBuildValidation && !isGitWorkflow && !isJira && (
+        {/* Left Mini Sidebar / Activity Rail (Only on non-sandbox, non-AI, non-BuildValidate, non-Git, non-Jira, and non-AppIntegration preview frames) */}
+        {!isSandbox && !isAiDevelopment && !isBuildValidation && !isGitWorkflow && !isJira && !isAppIntegrationFlow && (
           <div className="w-8 sm:w-10 border-r border-slate-200/80 bg-white/70 flex flex-col items-center justify-between py-2 sm:py-2.5 shrink-0">
             <div className="flex flex-col items-center gap-2 sm:gap-2.5">
               <BrandLogo className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
@@ -216,7 +229,7 @@ export function EmptyApplicationUI({
         {isSandbox ? (
           <div className="flex-1 relative flex flex-col items-center justify-center overflow-hidden p-0 bg-white min-h-0">
             <div className="relative z-10 w-full h-full flex flex-col min-h-0">
-              <CloudSandboxWorkflow isActive={isActive} onUrlChange={setActiveUrl} onComplete={onComplete} />
+              <CloudSandboxCreationUI isActive={isActive} onUrlChange={setActiveUrl} onComplete={onComplete} />
             </div>
           </div>
         ) : isTechnologyFreedom ? (
@@ -238,6 +251,10 @@ export function EmptyApplicationUI({
         ) : isJira ? (
           <div className="flex-1 relative flex min-h-0 overflow-hidden bg-white">
             <JiraAiAutomationWorkflow isActive={isActive} onUrlChange={setActiveUrl} onComplete={onComplete} />
+          </div>
+        ) : isAppIntegrationFlow ? (
+          <div className="flex-1 relative flex min-h-0 overflow-hidden bg-white">
+            <AppIntegrationWorkflow isActive={isActive} onUrlChange={setActiveUrl} onComplete={onComplete} />
           </div>
         ) : (
           <>

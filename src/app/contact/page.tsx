@@ -11,14 +11,11 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen relative bg-[#FAF9FD] text-slate-900 antialiased flex flex-col pt-32">
-      
-      <div className="fixed top-0 left-0 right-0 z-50">
-        <Navbar />
-      </div>
+    <div className="min-h-screen relative bg-[#FAF9FD] text-slate-900 antialiased flex flex-col">
+      <Navbar />
 
       <main className="page-motion overflow-x-hidden flex-1 relative z-10">
-        <section className="relative mx-auto max-w-[1200px] px-6 pb-24 md:pb-32 pt-24 md:pt-32">
+        <section className="relative mx-auto max-w-[1200px] px-6 pb-24 md:pb-32 pt-12 md:pt-16">
           
           <div className="relative z-10 grid gap-16 lg:grid-cols-2 lg:gap-24">
             

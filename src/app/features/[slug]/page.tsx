@@ -47,9 +47,7 @@ export default async function FeatureDetailPage({ params }: PageProps) {
   return (
     <div className="min-h-screen relative bg-white text-slate-900 antialiased flex flex-col">
       {/* Top Navigation */}
-      <div className="w-full sticky top-0 z-50">
-        <Navbar />
-      </div>
+      <Navbar />
 
       {/* Main Content with details and side UI */}
       <main className="flex-1 w-full">

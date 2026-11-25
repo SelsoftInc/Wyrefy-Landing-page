@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Navbar } from "@/src/features/landing/components/Navbar";
 import { HeroSection } from "@/src/features/landing/components/HeroSection";
 import { FeaturesSection } from "@/src/features/landing/components/FeaturesSection";
 import { UseCasesSection } from "@/src/features/landing/components/UseCasesSection";
 import { PricingSection } from "@/src/features/landing/components/PricingSection";
 import { Footer } from "@/src/features/landing/components/Footer";
 import { ScrollToTop } from "@/src/features/landing/components/ScrollToTop";
-import { AppLoading } from "@/src/components/ui/loading-states";
+import { CinematicLogoLoader } from "@/src/components/ui/cinematic-logo-loader";
 
 const handleAction = () => {
   window.location.href = "https://app.wyrefy.io/signup";
@@ -23,14 +24,7 @@ function selectPlan(slug: string) {
 
 export default function Home() {
   const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    // Show the cool loading screen for 1.5 seconds on initial load
-    const timer = setTimeout(() => {
-      setReady(true);
-    }, 1500);
-    return () => clearTimeout(timer);
-  }, []);
+  const [introComplete, setIntroComplete] = useState(false);
 
   useEffect(() => {
     let timer: NodeJS.Timeout;
@@ -45,10 +39,6 @@ export default function Home() {
       if (timer) clearTimeout(timer);
     };
   }, [ready]);
-
-  if (!ready) {
-    return <AppLoading />;
-  }
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -115,6 +105,14 @@ export default function Home() {
 
   return (
     <>
+      {!introComplete && (
+        <CinematicLogoLoader
+          onComplete={() => {
+            setReady(true);
+            setIntroComplete(true);
+          }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -168,8 +166,9 @@ export default function Home() {
         }
       `}</style>
 
+      <Navbar />
       <main className="page-motion relative z-10 bg-white">
-        <HeroSection onAction={handleAction} />
+        <HeroSection onAction={handleAction} startTyping={introComplete} />
         <FeaturesSection />
         <UseCasesSection />
         <PricingSection onSelectPlan={selectPlan} />
