@@ -1,10 +1,22 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
-import { motion, AnimatePresence } from "motion/react";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useMotionValue } from "motion/react";
 import { AiPromptHeroInput } from "./AiPromptHeroInput";
-import { AiWorkflowVisualizer } from "./AiWorkflowVisualizer";
+import { HeroUiWindow } from "./HeroUiWindow";
+import { HeroGridHover, type HoverGridCell } from "./HeroGridHover";
+
+const TYPING_PHRASES = [
+  "Web Applications",
+  "Mobile Applications",
+  "AI Applications",
+  "SaaS Products",
+  "Full-Stack Projects",
+] as const;
+
+function clamp01(value: number): number {
+  return Math.min(1, Math.max(0, value));
+}
 
 export function HeroSection({
   onAction,
@@ -13,102 +25,225 @@ export function HeroSection({
   onAction: () => void;
   startTyping?: boolean;
 }) {
-  const [isWorkflowOpen, setIsWorkflowOpen] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const lastHoverCellRef = useRef<{ col: number; row: number } | null>(null);
+  const nextTrailIdRef = useRef(1);
+  const [activeStep, setActiveStep] = useState(-1);
+  const [isCenterHidden, setIsCenterHidden] = useState(false);
+  const [activeHoverCell, setActiveHoverCell] = useState<{
+    col: number;
+    row: number;
+  } | null>(null);
+  const [hoverTrail, setHoverTrail] = useState<HoverGridCell[]>([]);
+
+  const handleStageMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const rect = stage.getBoundingClientRect();
+    const col = Math.floor((e.clientX - rect.left) / 16);
+    const row = Math.floor((e.clientY - rect.top) / 16);
+    if (col < 0 || row < 0) return;
+
+    const prev = lastHoverCellRef.current;
+    if (prev && prev.col === col && prev.row === row) return;
+
+    lastHoverCellRef.current = { col, row };
+    setActiveHoverCell({ col, row });
+
+    if (prev) {
+      const id = nextTrailIdRef.current++;
+      setHoverTrail((current) => [...current.slice(-14), { id, col: prev.col, row: prev.row }]);
+      window.setTimeout(() => {
+        setHoverTrail((current) => current.filter((item) => item.id !== id));
+      }, 620);
+    }
+  };
+
+  const handleStageMouseLeave = () => {
+    lastHoverCellRef.current = null;
+    setActiveHoverCell(null);
+  };
+
+  // Typewriter state for dynamic blue phrase
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [charCount, setCharCount] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    if (!startTyping) return;
+
+    const currentPhrase = TYPING_PHRASES[phraseIndex];
+
+    if (!isDeleting && charCount === currentPhrase.length) {
+      const pauseTimer = setTimeout(() => setIsDeleting(true), 1400);
+      return () => clearTimeout(pauseTimer);
+    }
+
+    if (isDeleting && charCount === 0) {
+      const nextTimer = setTimeout(() => {
+        setIsDeleting(false);
+        setPhraseIndex((prev) => (prev + 1) % TYPING_PHRASES.length);
+      }, 220);
+      return () => clearTimeout(nextTimer);
+    }
+
+    const speed = isDeleting ? 32 : 55;
+    const timer = setTimeout(() => {
+      setCharCount((prev) => prev + (isDeleting ? -1 : 1));
+    }, speed);
+
+    return () => clearTimeout(timer);
+  }, [charCount, isDeleting, phraseIndex, startTyping]);
+
+  // Motion values updated deterministically from section bounding rect
+  const contentScale = useMotionValue(1);
+  const contentOpacity = useMotionValue(1);
+  const windowOpacity = useMotionValue(0);
+  const windowScale = useMotionValue(0.95);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateFromScroll = () => {
+      rafId = 0;
+      const el = sectionRef.current;
+      if (!el) return;
+
+      const navOffset = 68;
+      const rect = el.getBoundingClientRect();
+      const stageHeight = Math.max(1, window.innerHeight - navOffset);
+      const maxScroll = Math.max(1, rect.height - stageHeight);
+      const scrolled = Math.max(0, navOffset - rect.top);
+      const progress = clamp01(scrolled / maxScroll);
+
+      // Phase 1 (0 -> 0.22): center content goes inward and fully disappears
+      const hideT = clamp01(progress / 0.22);
+      contentScale.set(1 - 0.18 * hideT);
+      contentOpacity.set(1 - hideT);
+      setIsCenterHidden(hideT >= 0.98);
+
+      // Phase 2 (0.14 -> 0.28): UI window with 16px grid-cell border appears in center
+      const windowT = clamp01((progress - 0.14) / 0.14);
+      windowOpacity.set(windowT);
+      windowScale.set(0.95 + 0.05 * windowT);
+
+      // Phase 3 (0.26 -> 1.0): words form one by one on the grid inside the UI window
+      if (progress < 0.26) {
+        setActiveStep(-1);
+      } else if (progress < 0.44) {
+        setActiveStep(0); // PLAN
+      } else if (progress < 0.62) {
+        setActiveStep(1); // DEVELOP
+      } else if (progress < 0.8) {
+        setActiveStep(2); // BUILD
+      } else {
+        setActiveStep(3); // DEPLOY
+      }
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateFromScroll);
+    };
+
+    updateFromScroll();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, [contentOpacity, contentScale, windowOpacity, windowScale]);
+
+  const typedText = TYPING_PHRASES[phraseIndex].slice(0, charCount);
 
   return (
-    <section className="relative w-full min-h-[78vh] flex flex-col bg-[#FFFFFF] text-slate-900 select-none overflow-hidden">
-      {/* Main Hero Container */}
-      <div className="relative z-20 flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 flex flex-col items-center justify-start pt-4 sm:pt-6 pb-8 lg:pt-8 lg:pb-10">
-        
-        {/* Center Main Hero Content */}
-        <div className="flex flex-col items-center text-center max-w-5xl mx-auto w-full relative z-20">
-          
-          {/* Wyrefy Logo */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 -mb-1 sm:-mb-2 flex items-center justify-center select-none"
-          >
-            <Image
-              src="/black_wyrefy_logo.png"
-              alt="Wyrefy Logo"
-              width={100}
-              height={100}
-              className="w-full h-full object-contain"
-              priority
-              unoptimized
-            />
-          </motion.div>
+    <section
+      ref={sectionRef}
+      className="relative w-full h-[280vh] bg-[#FFFFFF] text-slate-900 select-none"
+    >
+      {/* Sticky full-viewport hero stage */}
+      <div
+        ref={stageRef}
+        onMouseMove={handleStageMouseMove}
+        onMouseLeave={handleStageMouseLeave}
+        className="sticky top-[68px] h-[calc(100vh-68px)] w-full flex flex-col overflow-hidden bg-[#FFFFFF]"
+      >
+        {/* Cursor-following blue grid hover trail */}
+        <HeroGridHover activeCell={activeHoverCell} trail={hoverTrail} />
 
-          {/* Main Headline: Wyrefy */}
-          <motion.h1 
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-bold tracking-tight text-[#111827] leading-none mb-3 sm:mb-4"
-          >
-            Wyrefy
-          </motion.h1>
+        {/* Small-box gray-line grid background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(156, 163, 175, 0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(156, 163, 175, 0.2) 1px, transparent 1px)",
+            backgroundSize: "16px 16px",
+          }}
+        />
 
-          {/* Subtitle / Catchphrase */}
-          <motion.p 
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold tracking-tight text-slate-800 mb-3 sm:mb-4"
-          >
-            Plan, Develop, Test, and Deploy All in One Place
-          </motion.p>
+        {/* Centered UI Window with 16px grid-cell border and grid-formed words */}
+        <HeroUiWindow
+          activeStep={activeStep}
+          opacity={windowOpacity}
+          scale={windowScale}
+        />
 
-          {/* Short Note About Project */}
-          <motion.p 
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-sm sm:text-base md:text-lg text-slate-600 max-w-4xl mx-auto leading-relaxed mb-4 sm:mb-5 font-normal sm:whitespace-nowrap"
-          >
-            An autonomous AI engineering workspace for the entire software lifecycle.
-          </motion.p>
+        {/* Main Hero Container (centered, recedes & disappears on scroll) */}
+        <motion.div
+          style={{ scale: contentScale, opacity: contentOpacity }}
+          className={`relative z-20 flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 flex flex-col items-center justify-center py-6 ${
+            isCenterHidden ? "pointer-events-none invisible" : ""
+          }`}
+        >
+          {/* Center Main Hero Content */}
+          <div className="flex flex-col items-center text-center max-w-5xl mx-auto w-full relative z-20">
+            {/* Two-line static + blue typewriter headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="text-3xl sm:text-5xl md:text-6xl lg:text-[60px] font-bold tracking-tight text-[#111827] leading-[1.15] mb-3 sm:mb-4"
+            >
+              <span className="block">Start Building Your</span>
+              <span className="block min-h-[1.15em] text-[#00A4FD]">
+                {typedText}
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-[2px] sm:w-[3px] h-[0.88em] bg-[#00A4FD] align-middle ml-0.5 animate-pulse"
+                />
+              </span>
+            </motion.h1>
 
-          {/* Interactive Morphing Section: Prompt Input <---> Node Workflow Structure */}
-          <div className="w-full">
-            <AnimatePresence mode="wait">
-              {!isWorkflowOpen ? (
-                <motion.div
-                  key="input"
-                  initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.96 }}
-                  transition={{ duration: 0.35, ease: "easeInOut" }}
-                  className="w-full"
-                >
-                  <AiPromptHeroInput
-                    startTyping={startTyping}
-                    onAutoSubmit={() => setIsWorkflowOpen(true)}
-                    onSubmit={onAction}
-                  />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="workflow"
-                  initial={{ opacity: 0, y: 15, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.96 }}
-                  transition={{ duration: 0.45, ease: "easeOut" }}
-                  className="w-full"
-                >
-                  <AiWorkflowVisualizer
-                    onReset={() => setIsWorkflowOpen(false)}
-                    onAction={onAction}
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Subline */}
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-sm sm:text-base md:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed mb-6 sm:mb-8 font-normal"
+            >
+              From your first idea to final deployment, everything you need to build smarter applications in one place.
+            </motion.p>
+
+            {/* Prompt Input Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.35, ease: "easeInOut" }}
+              className="w-full"
+            >
+              <AiPromptHeroInput
+                startTyping={startTyping}
+                onSubmit={onAction}
+              />
+            </motion.div>
           </div>
-
-        </div>
-
+        </motion.div>
       </div>
     </section>
   );

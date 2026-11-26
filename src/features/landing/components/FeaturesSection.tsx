@@ -23,6 +23,32 @@ export function FeaturesSection() {
   const topRowFeatures = FEATURES_DATA.slice(0, 3);
   const bottomRowFeatures = FEATURES_DATA.slice(3, 6);
 
+  const renderFeatureCard = (feat: (typeof FEATURES_DATA)[number]) => (
+    <Link
+      key={feat.slug}
+      href={`/features/${feat.slug}`}
+      className="flex flex-col space-y-3.5 group cursor-pointer p-3 -m-3 rounded-2xl hover:bg-blue-50/40 transition-all duration-200"
+    >
+      <div className="w-10 h-10 rounded-xl bg-slate-100/90 border border-slate-200/80 text-slate-800 flex items-center justify-center transition-all duration-200 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 shadow-2xs">
+        {featureIcons[feat.slug] || <Cloud className="w-5 h-5" strokeWidth={1.75} />}
+      </div>
+      <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+        {feat.title}
+      </h3>
+      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal flex-1">
+        {feat.shortDescription}
+      </p>
+
+      {/* Text Button clearly indicating navigation to feature page */}
+      <div className="pt-2 mt-auto inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-teal-700 group-hover:text-blue-600 transition-colors">
+        <span>{feat.actionText}</span>
+        <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+          →
+        </span>
+      </div>
+    </Link>
+  );
+
   return (
     <section
       id="features"
@@ -50,31 +76,7 @@ export function FeaturesSection() {
         <div className="w-full">
           {/* Row 1 (3 Columns) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-            {topRowFeatures.map((feat) => (
-              <Link
-                key={feat.slug}
-                href={`/features/${feat.slug}`}
-                className="flex flex-col space-y-3.5 group cursor-pointer p-3 -m-3 rounded-2xl hover:bg-slate-50/80 transition-all duration-200"
-              >
-                <div className="w-10 h-10 rounded-xl bg-slate-100/90 border border-slate-200/80 text-slate-800 flex items-center justify-center transition-all duration-200 group-hover:bg-slate-900 group-hover:text-white group-hover:border-slate-900 shadow-2xs">
-                  {featureIcons[feat.slug] || <Cloud className="w-5 h-5" strokeWidth={1.75} />}
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-slate-700 transition-colors">
-                  {feat.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal flex-1">
-                  {feat.shortDescription}
-                </p>
-
-                {/* Text Button clearly indicating navigation to feature page */}
-                <div className="pt-2 mt-auto inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-teal-700 group-hover:text-teal-900 transition-colors">
-                  <span>{feat.actionText}</span>
-                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
-                    →
-                  </span>
-                </div>
-              </Link>
-            ))}
+            {topRowFeatures.map(renderFeatureCard)}
           </div>
 
           {/* ── Center Divider Line with Diamond Intersections ── */}
@@ -89,31 +91,7 @@ export function FeaturesSection() {
 
           {/* Row 2 (3 Columns) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-            {bottomRowFeatures.map((feat) => (
-              <Link
-                key={feat.slug}
-                href={`/features/${feat.slug}`}
-                className="flex flex-col space-y-3.5 group cursor-pointer p-3 -m-3 rounded-2xl hover:bg-slate-50/80 transition-all duration-200"
-              >
-                <div className="w-10 h-10 rounded-xl bg-slate-100/90 border border-slate-200/80 text-slate-800 flex items-center justify-center transition-all duration-200 group-hover:bg-slate-900 group-hover:text-white group-hover:border-slate-900 shadow-2xs">
-                  {featureIcons[feat.slug] || <Cloud className="w-5 h-5" strokeWidth={1.75} />}
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-slate-700 transition-colors">
-                  {feat.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal flex-1">
-                  {feat.shortDescription}
-                </p>
-
-                {/* Text Button clearly indicating navigation to feature page */}
-                <div className="pt-2 mt-auto inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-teal-700 group-hover:text-teal-900 transition-colors">
-                  <span>{feat.actionText}</span>
-                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
-                    →
-                  </span>
-                </div>
-              </Link>
-            ))}
+            {bottomRowFeatures.map(renderFeatureCard)}
           </div>
         </div>
       </div>

@@ -11,49 +11,66 @@ interface AiPromptHeroInputProps {
   startTyping?: boolean;
 }
 
-const TARGET_PROMPT =
-  "Build a modern SaaS dashboard with user authentication, team workspaces, and real-time analytics.";
+const PROMPTS = [
+  "Build a modern SaaS dashboard with user authentication, team workspaces, and real-time analytics.",
+  "Create a cross-platform mobile banking app with biometric login, instant transfers, and spending insights.",
+  "Design an AI customer support workspace with document RAG search, ticket routing, and live streaming.",
+  "Build a full-stack e-commerce platform with Stripe checkout, inventory management, and order tracking.",
+  "Launch an analytics web application with custom report builders, role-based access, and dark mode.",
+] as const;
 
 export function AiPromptHeroInput({
   onSubmit,
   onAutoSubmit,
   startTyping = true,
 }: AiPromptHeroInputProps) {
+  const [promptIndex, setPromptIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
   const [isUserTyping, setIsUserTyping] = useState(false);
   const [isButtonPressed, setIsButtonPressed] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  // Auto-typing animation for the single prompt (waits until logo intro animation completes)
+  // Auto-typing & cycling animation across multiple prompts
   useEffect(() => {
     if (!startTyping || isUserTyping) return;
 
-    if (displayText.length < TARGET_PROMPT.length) {
-      const delay = displayText.length === 0 ? 350 : 30;
-      const timer = setTimeout(() => {
-        setDisplayText(TARGET_PROMPT.slice(0, displayText.length + 1));
-      }, delay);
-      return () => clearTimeout(timer);
-    } else {
-      // Content finished typing -> simulate pressing the send button
-      const pressTimer = setTimeout(() => {
-        setIsButtonPressed(true);
-      }, 700);
+    const currentPrompt = PROMPTS[promptIndex];
 
-      const submitTimer = setTimeout(() => {
-        if (onAutoSubmit) {
-          onAutoSubmit();
-        } else if (onSubmit) {
-          onSubmit(TARGET_PROMPT);
-        }
-      }, 1200);
-
+    if (!isDeleting && displayText.length === currentPrompt.length) {
+      const pressTimer = setTimeout(() => setIsButtonPressed(true), 600);
+      const deleteTimer = setTimeout(() => {
+        setIsButtonPressed(false);
+        setIsDeleting(true);
+        if (onAutoSubmit) onAutoSubmit();
+      }, 1500);
       return () => {
         clearTimeout(pressTimer);
-        clearTimeout(submitTimer);
+        clearTimeout(deleteTimer);
       };
     }
-  }, [displayText, isUserTyping, startTyping, onAutoSubmit, onSubmit]);
+
+    if (isDeleting && displayText.length === 0) {
+      const nextTimer = setTimeout(() => {
+        setIsDeleting(false);
+        setPromptIndex((prev) => (prev + 1) % PROMPTS.length);
+      }, 250);
+      return () => clearTimeout(nextTimer);
+    }
+
+    const delay = isDeleting
+      ? 14
+      : displayText.length === 0
+      ? 350
+      : 28;
+
+    const timer = setTimeout(() => {
+      const nextLen = displayText.length + (isDeleting ? -1 : 1);
+      setDisplayText(currentPrompt.slice(0, nextLen));
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [displayText, isDeleting, isUserTyping, promptIndex, startTyping, onAutoSubmit]);
 
   const handleSubmit = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -62,7 +79,7 @@ export function AiPromptHeroInput({
       if (onAutoSubmit) {
         onAutoSubmit();
       } else if (onSubmit) {
-        onSubmit(displayText || TARGET_PROMPT);
+        onSubmit(displayText || PROMPTS[promptIndex]);
       }
     }, 200);
   };
