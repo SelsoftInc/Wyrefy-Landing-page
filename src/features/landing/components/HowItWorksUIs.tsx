@@ -4,7 +4,6 @@ import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   CheckCircle2,
-  FolderPlus,
   GitBranch,
   Laptop,
   MonitorPlay,
@@ -13,12 +12,10 @@ import {
   Rocket,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Tablet,
   Terminal,
   Wrench,
   AlertCircle,
-  Check,
   ArrowUpRight,
 } from "lucide-react";
 import { EmptyApplicationUI } from "@/src/components/ui/empty-application-ui";
@@ -70,38 +67,14 @@ function WindowShell({
 
 export function CreateProjectUI() {
   return (
-    <WindowShell
-      url="wyrefy.app/new-project"
-      badge="Sandbox Ready"
-      badgeClass="text-indigo-700 bg-indigo-50 border-indigo-200/80"
-      dotColor="#6366F1"
-    >
-      <div className="space-y-3">
-        <div className="grid grid-cols-2 gap-2.5">
-          <div className="p-2.5 rounded-xl bg-white border border-slate-200/80">
-            <span className="text-[10px] text-slate-400 block">Project Name</span>
-            <span className="text-xs font-semibold text-slate-800">acme-analytics</span>
-          </div>
-          <div className="p-2.5 rounded-xl bg-white border border-slate-200/80">
-            <span className="text-[10px] text-slate-400 block">Stack</span>
-            <span className="text-xs font-semibold text-slate-800">Next.js 16 · TS</span>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200/70">
-          <div className="flex items-center gap-2">
-            <FolderPlus className="w-4 h-4 text-indigo-600" />
-            <div>
-              <p className="text-xs font-semibold text-slate-900">Cloud Sandbox</p>
-              <p className="text-[10px] text-slate-500">4 vCPU · 8 GB RAM · Isolated</p>
-            </div>
-          </div>
-          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-white bg-indigo-600 px-2.5 py-1 rounded-lg">
-            <Check className="w-3 h-3" /> Created
-          </span>
-        </div>
-      </div>
-    </WindowShell>
+    <div className="w-full h-[320px] sm:h-[360px] lg:h-[380px]">
+      <EmptyApplicationUI
+        title="Cloud Sandbox"
+        badge="Cloud Sandbox"
+        isCloudSandbox={true}
+        isActive={true}
+      />
+    </div>
   );
 }
 
@@ -179,127 +152,40 @@ function StaggerItem({
 
 export function TalkToAiUI() {
   return (
-    <WindowShell
-      url="wyrefy.app/ai-chat"
-      badge="Wyrefy AI"
-      badgeClass="text-fuchsia-700 bg-fuchsia-50 border-fuchsia-200/80"
-      dotColor="#D946EF"
-    >
-      <StaggerGroup className="space-y-2.5">
-        <StaggerItem className="ml-auto max-w-[85%] px-3 py-2 rounded-xl rounded-br-xs bg-slate-900 text-white text-xs leading-relaxed">
-          Add role-based access control and an export CSV button to the reports table.
-        </StaggerItem>
-
-        <StaggerItem className="mr-auto max-w-[92%] px-3 py-2.5 rounded-xl rounded-bl-xs bg-white border border-slate-200/90 space-y-1.5">
-          <div className="flex items-center gap-1.5 text-[10px] font-bold text-fuchsia-600">
-            <Sparkles className="w-3 h-3" />
-            Wyrefy AI
-          </div>
-          <p className="text-xs text-slate-600 leading-relaxed">
-            Updated <code className="text-[11px] bg-slate-100 px-1 rounded">authGuard.ts</code> and{" "}
-            <code className="text-[11px] bg-slate-100 px-1 rounded">ReportsTable.tsx</code> with RBAC checks and CSV export.
-          </p>
-        </StaggerItem>
-      </StaggerGroup>
-    </WindowShell>
+    <div className="w-full h-[320px] sm:h-[360px] lg:h-[380px]">
+      <EmptyApplicationUI
+        title="AI Application Development"
+        badge="AI Development"
+        isAiDev={true}
+        isActive={true}
+      />
+    </div>
   );
 }
 
 export function PreviewProjectUI() {
   return (
-    <WindowShell
-      url="preview-94a.wyrefy.app"
-      badge="Live Preview"
-      badgeClass="text-emerald-700 bg-emerald-50 border-emerald-200/80"
-      dotColor="#10B981"
-    >
-      <StaggerGroup className="space-y-3">
-        <StaggerItem className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-slate-400">
-            <span className="p-1 rounded bg-slate-100 text-slate-700">
-              <Laptop className="w-3.5 h-3.5" />
-            </span>
-            <span className="p-1 rounded">
-              <Tablet className="w-3.5 h-3.5" />
-            </span>
-            <span className="p-1 rounded">
-              <Smartphone className="w-3.5 h-3.5" />
-            </span>
-          </div>
-          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600">
-            <MonitorPlay className="w-3.5 h-3.5" /> Hot Reload Active
-          </span>
-        </StaggerItem>
-
-        <StaggerItem className="rounded-xl border border-slate-200/80 bg-white p-3 space-y-2.5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-900">Revenue Overview</span>
-            <span className="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
-              +18.4%
-            </span>
-          </div>
-          <div className="grid grid-cols-3 gap-2">
-            <div className="h-10 rounded-lg bg-sky-50 border border-sky-100 p-1.5">
-              <div className="w-8 h-1.5 rounded bg-sky-300 mb-1" />
-              <div className="w-12 h-2 rounded bg-slate-700" />
-            </div>
-            <div className="h-10 rounded-lg bg-violet-50 border border-violet-100 p-1.5">
-              <div className="w-8 h-1.5 rounded bg-violet-300 mb-1" />
-              <div className="w-10 h-2 rounded bg-slate-700" />
-            </div>
-            <div className="h-10 rounded-lg bg-emerald-50 border border-emerald-100 p-1.5">
-              <div className="w-8 h-1.5 rounded bg-emerald-300 mb-1" />
-              <div className="w-11 h-2 rounded bg-slate-700" />
-            </div>
-          </div>
-        </StaggerItem>
-      </StaggerGroup>
-    </WindowShell>
+    <div className="w-full h-[320px] sm:h-[360px] lg:h-[380px]">
+      <EmptyApplicationUI
+        title="Preview Dashboard"
+        badge="Live Preview"
+        isPreviewDashboard={true}
+        isActive={true}
+      />
+    </div>
   );
 }
 
 export function TestProjectUI() {
-  const suites = [
-    { name: "Unit Tests", count: "18 / 18 passed", time: "1.2s" },
-    { name: "API Integration", count: "9 / 9 passed", time: "2.4s" },
-    { name: "E2E User Flows", count: "6 / 6 passed", time: "4.1s" },
-  ];
-
   return (
-    <WindowShell
-      url="wyrefy.app/test-runner"
-      badge="33 / 33 Passed"
-      badgeClass="text-teal-700 bg-teal-50 border-teal-200/80"
-      dotColor="#14B8A6"
-    >
-      <StaggerGroup className="space-y-2.5">
-        <StaggerItem className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 text-slate-100 font-mono text-[11px]">
-          <span className="flex items-center gap-2">
-            <Terminal className="w-3.5 h-3.5 text-teal-400" />
-            wyrefy test --all
-          </span>
-          <span className="text-teal-400 font-semibold">100%</span>
-        </StaggerItem>
-
-        <div className="space-y-1.5">
-          {suites.map((suite) => (
-            <StaggerItem
-              key={suite.name}
-              className="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-200/80"
-            >
-              <div className="flex items-center gap-2">
-                <Play className="w-3 h-3 text-teal-600 fill-teal-600" />
-                <span className="text-xs font-medium text-slate-800">{suite.name}</span>
-              </div>
-              <div className="flex items-center gap-2 text-[10px]">
-                <span className="text-slate-400">{suite.time}</span>
-                <span className="font-semibold text-emerald-600">{suite.count}</span>
-              </div>
-            </StaggerItem>
-          ))}
-        </div>
-      </StaggerGroup>
-    </WindowShell>
+    <div className="w-full h-[320px] sm:h-[360px] lg:h-[380px]">
+      <EmptyApplicationUI
+        title="Test Runner"
+        badge="33 / 33 Passed"
+        isTestRunner={true}
+        isActive={true}
+      />
+    </div>
   );
 }
 

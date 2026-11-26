@@ -9,6 +9,8 @@ import { BuildValidateWorkflow } from "@/src/components/ui/build-validate-workfl
 import { GithubGitlabWorkflow } from "@/src/components/ui/github-gitlab-workflow";
 import { JiraAiAutomationWorkflow } from "@/src/components/ui/jira-ai-automation-workflow";
 import { AppIntegrationWorkflow } from "@/src/components/ui/app-integration-workflow";
+import { PreviewDashboardWorkflow } from "@/src/components/ui/preview-dashboard-workflow";
+import { TestRunnerWorkflow } from "@/src/components/ui/test-runner-workflow";
 import {
   LayoutGrid,
   Boxes,
@@ -37,6 +39,8 @@ export interface EmptyApplicationUIProps {
   isGithubGitlab?: boolean;
   isJiraAutomation?: boolean;
   isAppIntegration?: boolean;
+  isPreviewDashboard?: boolean;
+  isTestRunner?: boolean;
   onComplete?: () => void;
 }
 
@@ -53,6 +57,8 @@ export function EmptyApplicationUI({
   isGithubGitlab,
   isJiraAutomation,
   isAppIntegration,
+  isPreviewDashboard,
+  isTestRunner,
   onComplete,
 }: EmptyApplicationUIProps) {
   const isSandbox = isCloudSandbox || title === "Cloud Sandbox" || badge === "Cloud Sandbox";
@@ -76,6 +82,12 @@ export function EmptyApplicationUI({
     isAppIntegration ||
     title === "App Integration" ||
     badge === "App Integration";
+  const isPreviewDashboardFlow =
+    isPreviewDashboard ||
+    title === "Preview Dashboard";
+  const isTestRunnerFlow =
+    isTestRunner ||
+    title === "Test Runner";
 
   const isDeployment =
     title?.toLowerCase().includes("deploy") ||
@@ -98,6 +110,10 @@ export function EmptyApplicationUI({
       ? "wyrefy.app/jira-automation"
       : isAppIntegrationFlow
       ? "wyrefy.app/app-integration"
+      : isPreviewDashboardFlow
+      ? "preview-94a.wyrefy.app/dashboard"
+      : isTestRunnerFlow
+      ? "wyrefy.app/test-runner"
       : isDeployment
       ? "wyrefy.app/deployment"
       : "wyrefy.app/cloudsandbox"
@@ -113,7 +129,9 @@ export function EmptyApplicationUI({
       isBuildValidation ||
       isGitWorkflow ||
       isJira ||
-      isAppIntegrationFlow;
+      isAppIntegrationFlow ||
+      isPreviewDashboardFlow ||
+      isTestRunnerFlow;
 
     if (!isInteractive) {
       const timer = setTimeout(() => {
@@ -131,6 +149,8 @@ export function EmptyApplicationUI({
     isGitWorkflow,
     isJira,
     isAppIntegrationFlow,
+    isPreviewDashboardFlow,
+    isTestRunnerFlow,
   ]);
   return (
     <div className="w-full h-full min-h-0 flex flex-col bg-white/95 border border-slate-200/80 rounded-2xl overflow-hidden shadow-xl shadow-slate-900/5 select-none font-sans text-slate-800">
@@ -172,7 +192,7 @@ export function EmptyApplicationUI({
       {/* ── Main Workspace Body ── */}
       <div className="flex-1 flex min-h-0 overflow-hidden bg-slate-50/50">
         {/* Left Mini Sidebar / Activity Rail (Only on non-sandbox, non-AI, non-BuildValidate, non-Git, non-Jira, and non-AppIntegration preview frames) */}
-        {!isSandbox && !isAiDevelopment && !isBuildValidation && !isGitWorkflow && !isJira && !isAppIntegrationFlow && (
+        {!isSandbox && !isAiDevelopment && !isBuildValidation && !isGitWorkflow && !isJira && !isAppIntegrationFlow && !isPreviewDashboardFlow && !isTestRunnerFlow && (
           <div className="w-8 sm:w-10 border-r border-slate-200/80 bg-white/70 flex flex-col items-center justify-between py-2 sm:py-2.5 shrink-0">
             <div className="flex flex-col items-center gap-2 sm:gap-2.5">
               <BrandLogo className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
@@ -255,6 +275,14 @@ export function EmptyApplicationUI({
         ) : isAppIntegrationFlow ? (
           <div className="flex-1 relative flex min-h-0 overflow-hidden bg-white">
             <AppIntegrationWorkflow isActive={isActive} onUrlChange={setActiveUrl} onComplete={onComplete} />
+          </div>
+        ) : isPreviewDashboardFlow ? (
+          <div className="flex-1 relative flex min-h-0 overflow-hidden bg-white">
+            <PreviewDashboardWorkflow isActive={isActive} onUrlChange={setActiveUrl} onComplete={onComplete} />
+          </div>
+        ) : isTestRunnerFlow ? (
+          <div className="flex-1 relative flex min-h-0 overflow-hidden bg-white">
+            <TestRunnerWorkflow isActive={isActive} onUrlChange={setActiveUrl} onComplete={onComplete} />
           </div>
         ) : (
           <>

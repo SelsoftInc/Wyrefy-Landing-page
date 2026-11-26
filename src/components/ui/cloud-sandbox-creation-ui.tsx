@@ -423,8 +423,18 @@ export function CloudSandboxCreationUI({
   );
 
   const scrollTargetIntoView = useCallback((targetEl: HTMLElement | null) => {
-    if (!targetEl || !formBodyRef.current) return;
-    targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    const container = formBodyRef.current;
+    if (!targetEl || !container) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const targetRect = targetEl.getBoundingClientRect();
+    const relativeTop = targetRect.top - containerRect.top + container.scrollTop;
+    const centeredTop = relativeTop - container.clientHeight / 2 + targetRect.height / 2;
+
+    container.scrollTo({
+      top: Math.max(0, centeredTop),
+      behavior: "smooth",
+    });
   }, []);
 
   const triggerClick = useCallback((onDone: () => void, delayMs = 200) => {

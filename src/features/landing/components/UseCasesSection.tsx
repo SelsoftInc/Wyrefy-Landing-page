@@ -154,6 +154,13 @@ export function UseCasesSection() {
               const isEven = idx % 2 === 0;
               const textFromX = isEven ? -slideDistance : slideDistance;
               const uiFromX = isEven ? slideDistance : -slideDistance;
+              const trimmedTitle = step.title.trim();
+              const highlightSuffix = trimmedTitle.endsWith("Wyrefy AI")
+                ? "Wyrefy AI"
+                : trimmedTitle.split(/\s+/).pop() ?? "";
+              const leadingTitle = trimmedTitle
+                .slice(0, trimmedTitle.length - highlightSuffix.length)
+                .trimEnd();
 
               return (
                 <motion.div
@@ -191,7 +198,8 @@ export function UseCasesSection() {
                       }}
                       className="text-3xl sm:text-4xl lg:text-[40px] font-serif text-slate-900 tracking-tight leading-[1.14] mb-4"
                     >
-                      {step.title}
+                      {leadingTitle ? `${leadingTitle} ` : ""}
+                      <span className="text-blue-600">{highlightSuffix}</span>
                     </motion.h3>
 
                     <motion.p

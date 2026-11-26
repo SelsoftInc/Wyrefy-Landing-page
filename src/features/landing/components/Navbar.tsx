@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, LogIn, CircleUserRound } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { AnimatePresence, LazyMotion, domAnimation, m as motion } from "motion/react";
 import { FEATURES_DATA } from "../data/featuresData";
 
@@ -51,32 +51,38 @@ export function Navbar() {
       <header
         className={`${
           isHome ? "fixed" : "sticky"
-        } top-0 left-0 right-0 z-50 w-full select-none transition-all duration-300 ${
-          showGlass
-            ? "bg-white/60 backdrop-blur-xl border-b border-white/40 shadow-[0_8px_30px_rgba(15,23,42,0.06)]"
-            : "bg-transparent border-b border-transparent shadow-none"
-        }`}
+        } top-0 left-0 right-0 z-50 w-full select-none pt-3.5 px-4 sm:px-6 lg:px-8 pointer-events-none`}
       >
-        <nav className="max-w-[1360px] mx-auto px-6 sm:px-8 md:px-12 lg:px-16 h-[72px] flex items-center justify-between gap-6">
-          {/* Left: Rounded-Square Brand Icon Badge */}
+        <nav
+          className={`pointer-events-auto max-w-5xl mx-auto rounded-full pl-4 sm:pl-5 pr-2 py-2 flex items-center justify-between gap-4 transition-all duration-300 ${
+            showGlass
+              ? "bg-white/75 backdrop-blur-xl border border-white/70 shadow-[0_8px_32px_rgba(15,23,42,0.08)]"
+              : "bg-white/30 backdrop-blur-md border border-white/45 shadow-[0_4px_20px_rgba(15,23,42,0.04)]"
+          }`}
+        >
+          {/* Left: Logo + Brand Name */}
           <Link
             href="/"
-            aria-label="Wyrefy Home"
-            className="w-10 h-10 rounded-xl bg-slate-950 flex items-center justify-center shrink-0 shadow-sm transition-transform hover:scale-[1.04]"
+            className="inline-flex items-center gap-2.5 shrink-0 transition-transform hover:scale-[1.02]"
           >
-            <Image
-              src="/white_wyrefy_logo.png"
-              alt="Wyrefy"
-              width={24}
-              height={24}
-              className="w-5 h-5 object-contain"
-              priority
-              unoptimized
-            />
+            <div className="w-7 h-7 flex items-center justify-center">
+              <Image
+                src="/black_wyrefy_logo.png"
+                alt="Wyrefy"
+                width={28}
+                height={28}
+                className="w-full h-full object-contain"
+                priority
+                unoptimized
+              />
+            </div>
+            <span className="text-lg font-bold tracking-tight text-slate-900">
+              Wyrefy
+            </span>
           </Link>
 
           {/* Center: Desktop Navigation Links */}
-          <div className="hidden md:flex items-center justify-center gap-7 lg:gap-9">
+          <div className="hidden md:flex items-center justify-center gap-6 lg:gap-7">
             {NAV_ITEMS.map((item) =>
               item.hasDropdown ? (
                 <div
@@ -90,11 +96,7 @@ export function Navbar() {
                     type="button"
                     onClick={() => setIsFeaturesOpen((prev) => !prev)}
                     aria-expanded={isFeaturesOpen}
-                    className={`inline-flex items-center gap-1 text-sm font-medium transition-colors py-2 cursor-pointer ${
-                      showGlass
-                        ? "text-slate-700 hover:text-slate-950"
-                        : "text-slate-900 hover:text-slate-950"
-                    }`}
+                    className="inline-flex items-center gap-1 text-sm font-medium text-slate-800 hover:text-slate-950 transition-colors py-1.5 cursor-pointer"
                   >
                     <span>{item.label}</span>
                     <ChevronDown
@@ -111,13 +113,13 @@ export function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 6 }}
                         transition={{ duration: 0.15 }}
-                        className="absolute left-1/2 -translate-x-1/2 top-full pt-1.5 w-64 z-50"
+                        className="absolute left-1/2 -translate-x-1/2 top-full pt-2.5 w-64 z-50"
                       >
-                        <div className="rounded-xl bg-white border border-slate-200/90 shadow-xl shadow-slate-900/5 p-2 flex flex-col gap-0.5">
+                        <div className="rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-xl shadow-slate-900/5 p-2 flex flex-col gap-0.5">
                           <Link
                             href="/#features"
                             onClick={() => setIsFeaturesOpen(false)}
-                            className="px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-blue-600 hover:bg-blue-50/70 transition-colors"
+                            className="px-3 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider text-blue-600 hover:bg-blue-50/70 transition-colors"
                           >
                             All Features Overview →
                           </Link>
@@ -127,7 +129,7 @@ export function Navbar() {
                               key={feat.slug}
                               href={`/features/${feat.slug}`}
                               onClick={() => setIsFeaturesOpen(false)}
-                              className="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors"
+                              className="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors"
                             >
                               {feat.title}
                             </Link>
@@ -141,11 +143,7 @@ export function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className={`text-sm font-medium transition-colors whitespace-nowrap ${
-                    showGlass
-                      ? "text-slate-700 hover:text-slate-950"
-                      : "text-slate-900 hover:text-slate-950"
-                  }`}
+                  className="text-sm font-medium text-slate-800 hover:text-slate-950 transition-colors whitespace-nowrap"
                 >
                   {item.label}
                 </Link>
@@ -153,39 +151,31 @@ export function Navbar() {
             )}
           </div>
 
-          {/* Right: Compact Icon Action Buttons */}
-          <div className="hidden md:flex items-center gap-2 shrink-0">
+          {/* Right: Sign in Link + Dark Pill CTA */}
+          <div className="hidden md:flex items-center gap-5 shrink-0">
             <Link
               href="https://app.wyrefy.io/login"
-              aria-label="Sign in"
-              title="Sign in"
-              className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-all ${
-                showGlass
-                  ? "border-slate-300/80 bg-white/50 text-slate-800 hover:bg-white hover:border-slate-400"
-                  : "border-slate-900/20 bg-white/25 text-slate-900 hover:bg-white/45"
-              }`}
+              className="text-sm font-medium text-slate-800 hover:text-slate-950 transition-colors whitespace-nowrap"
             >
-              <LogIn className="w-[18px] h-[18px]" strokeWidth={1.75} />
+              Sign in
             </Link>
             <Link
               href="https://app.wyrefy.io/signup"
-              aria-label="Get started"
-              title="Get started"
-              className="w-10 h-10 rounded-xl bg-white text-slate-900 border border-white/80 shadow-xs hover:bg-slate-50 flex items-center justify-center transition-all"
+              className="px-5 py-2 rounded-full text-sm font-semibold bg-slate-950 text-white hover:bg-slate-800 transition-colors shadow-xs whitespace-nowrap"
             >
-              <CircleUserRound className="w-[18px] h-[18px]" strokeWidth={1.75} />
+              Get demo
             </Link>
           </div>
 
           {/* Mobile Hamburger Icon */}
-          <div className="flex md:hidden">
+          <div className="flex md:hidden pr-1">
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 text-slate-700 hover:text-slate-900 focus:outline-none"
+              className="p-2 rounded-full text-slate-800 hover:text-slate-950 hover:bg-white/40 focus:outline-none transition-colors"
               aria-label="Toggle navigation menu"
             >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </nav>
@@ -198,7 +188,7 @@ export function Navbar() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25, ease: "easeInOut" }}
-              className="md:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 px-6 py-5 shadow-lg overflow-hidden"
+              className="pointer-events-auto md:hidden max-w-5xl mx-auto mt-2 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/80 px-6 py-5 shadow-xl overflow-hidden"
             >
               <div className="flex flex-col gap-3.5">
                 {NAV_ITEMS.map((item) =>
