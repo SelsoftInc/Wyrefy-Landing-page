@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { AppProviders } from "@/src/app/providers";
-import { Inter, Outfit, Space_Grotesk } from "next/font/google";
+import { Instrument_Serif, Inter, Outfit, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
@@ -14,6 +14,13 @@ const inter = Inter({
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -105,14 +112,15 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`min-h-full antialiased ${inter.variable} ${outfit.variable} ${spaceGrotesk.variable}`}
+      className={`min-h-full antialiased ${inter.variable} ${outfit.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable}`}
     >
       <head>
         <Script
           id="theme-init"
           strategy="beforeInteractive"
           // Safe use of dangerouslySetInnerHTML to initialize theme and prevent FOUC
-          dangerouslySetInnerHTML={{ __html: `
+          dangerouslySetInnerHTML={{
+            __html: `
             try {
               const stored = localStorage.getItem("wyrefy-theme") || "system";
               const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
