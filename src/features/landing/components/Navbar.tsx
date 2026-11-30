@@ -161,7 +161,7 @@ export function Navbar() {
             </Link>
             <Link
               href="https://app.wyrefy.io/signup"
-              className="px-5 py-2 rounded-full text-sm font-semibold bg-slate-950 text-white hover:bg-slate-800 transition-colors shadow-xs whitespace-nowrap"
+              className="px-5 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-sky-500 to-blue-600 text-white hover:from-sky-600 hover:to-blue-700 transition-all shadow-[0_6px_18px_rgba(14,165,233,0.28)] hover:shadow-[0_8px_24px_rgba(14,165,233,0.42)] whitespace-nowrap"
             >
               Get demo
             </Link>
