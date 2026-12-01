@@ -18,18 +18,18 @@ export function HeroSection({
       style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
     >
       <div className="max-w-[1360px] mx-auto px-6 sm:px-8 md:px-12 lg:px-16">
-        {/* Left-aligned Editorial Hero Copy */}
-        <div className="max-w-3xl">
+        {/* Centered Hero Copy */}
+        <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
           <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.03em] leading-[1.06] text-slate-950">
             Build with <span className="text-blue-600">Wyrefy.</span>
           </h1>
 
-          <p className="mt-5 text-base sm:text-[17px] leading-relaxed text-slate-500 max-w-2xl">
+          <p className="mt-5 text-base sm:text-[17px] leading-relaxed text-slate-500 max-w-2xl mx-auto">
             From idea to deployment, everything you need to create, test, and
             launch applications with Wyrefy.
           </p>
 
-          <div className="mt-7">
+          <div className="mt-7 flex justify-center">
             <button
               type="button"
               onClick={onAction}
