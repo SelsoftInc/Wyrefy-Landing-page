@@ -1,14 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Navbar } from "@/src/features/landing/components/Navbar";
 import { HeroSection } from "@/src/features/landing/components/HeroSection";
-import { FeaturesSection } from "@/src/features/landing/components/FeaturesSection";
-import { UseCasesSection } from "@/src/features/landing/components/UseCasesSection";
+import { ThreeWaysSection } from "@/src/features/landing/components/ThreeWaysSection";
+import { FeatureStorySection } from "@/src/features/landing/components/FeatureStorySection";
+import { PlatformTourSection } from "@/src/features/landing/components/PlatformTourSection";
+import { SecuritySection } from "@/src/features/landing/components/SecuritySection";
 import { PricingSection } from "@/src/features/landing/components/PricingSection";
+import { QuoteWallSection } from "@/src/features/landing/components/QuoteWallSection";
+import { FaqSection } from "@/src/features/landing/components/FaqSection";
+import { CtaBandSection } from "@/src/features/landing/components/CtaBandSection";
 import { Footer } from "@/src/features/landing/components/Footer";
 import { ScrollToTop } from "@/src/features/landing/components/ScrollToTop";
-import { CinematicLogoLoader } from "@/src/components/ui/cinematic-logo-loader";
 
 const handleAction = () => {
   window.location.href = "https://app.wyrefy.io/signup";
@@ -23,12 +27,9 @@ function selectPlan(slug: string) {
 }
 
 export default function Home() {
-  const [ready, setReady] = useState(false);
-  const [introComplete, setIntroComplete] = useState(false);
-
   useEffect(() => {
-    let timer: NodeJS.Timeout;
-    if (ready && window.location.hash) {
+    let timer: ReturnType<typeof setTimeout>;
+    if (window.location.hash) {
       const id = window.location.hash.substring(1);
       const el = document.getElementById(id);
       if (el) {
@@ -38,7 +39,7 @@ export default function Home() {
     return () => {
       if (timer) clearTimeout(timer);
     };
-  }, [ready]);
+  }, []);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -48,7 +49,8 @@ export default function Home() {
         "@id": "https://wyrefy.io/#software",
         "name": "Wyrefy",
         "url": "https://wyrefy.io",
-        "description": "Wyrefy is an autonomous AI workspace that turns Figma designs and project context into live, production-grade applications.",
+        "description":
+          "Wyrefy is an autonomous AI workspace that turns Figma designs and project context into live, production-grade applications.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Web",
         "offers": {
@@ -91,92 +93,32 @@ export default function Home() {
         "publisher": {
           "@id": "https://selsoftinc.com/#organization",
         },
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://wyrefy.io/?q={search_term_string}",
-          },
-          "query-input": "required name=search_term_string",
-        },
       },
     ],
   };
 
   return (
     <>
-      {!introComplete && (
-        <CinematicLogoLoader
-          onComplete={() => {
-            setReady(true);
-            setIntroComplete(true);
-          }}
-        />
-      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-    <div className="min-h-screen relative bg-white text-slate-800 antialiased">
-      <style>{`
-        :root {
-          --bg: var(--background);
-          --surface: var(--surface);
-          --card: var(--card);
-          --card2: color-mix(in srgb, var(--card), var(--foreground) 3%);
-          --border: var(--border);
-          --border2: color-mix(in srgb, var(--border), var(--foreground) 10%);
-          --accent: var(--accent);
-          --accent2: var(--accent-strong);
-          --accent-em: var(--accent-strong);
-          --muted: var(--muted-foreground);
-          --muted2: var(--muted);
-          --text: var(--foreground);
-          --text2: color-mix(in srgb, var(--foreground), transparent 25%);
-          --green: rgba(16, 185, 129, 0.9);
-          --green-bg: rgba(16, 185, 129, 0.1);
-          --green-border: rgba(16, 185, 129, 0.2);
-          --r: 14px;
-          --r2: 10px;
-          --r3: 20px;
-        }
-
-        @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeRight {
-          from { opacity: 0; transform: translateX(-15px); }
-          to { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-10px); }
-        }
-
-        .anim { animation: fadeUp .45s ease-out both; }
-        .anim-float-slow { animation: float 6s ease-in-out infinite; }
-        
-        body::-webkit-scrollbar {
-          display: none;
-        }
-        body {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-      `}</style>
-
-      <Navbar />
-      <main className="page-motion relative z-10 bg-white">
-        <HeroSection onAction={handleAction} startTyping={introComplete} />
-        <FeaturesSection />
-        <UseCasesSection />
-        <PricingSection onSelectPlan={selectPlan} />
-        <Footer />
-      </main>
-
-      <ScrollToTop />
-    </div>
+      <div className="msp-root min-h-screen relative">
+        <Navbar />
+        <main className="relative z-10">
+          <HeroSection onAction={handleAction} />
+          <ThreeWaysSection />
+          <FeatureStorySection />
+          <PlatformTourSection />
+          <SecuritySection />
+          <PricingSection onSelectPlan={selectPlan} />
+          <QuoteWallSection />
+          <FaqSection />
+          <CtaBandSection />
+          <Footer />
+        </main>
+        <ScrollToTop />
+      </div>
     </>
   );
 }

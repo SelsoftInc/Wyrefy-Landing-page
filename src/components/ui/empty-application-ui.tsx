@@ -11,6 +11,7 @@ import { JiraAiAutomationWorkflow } from "@/src/components/ui/jira-ai-automation
 import { AppIntegrationWorkflow } from "@/src/components/ui/app-integration-workflow";
 import { PreviewDashboardWorkflow } from "@/src/components/ui/preview-dashboard-workflow";
 import { TestRunnerWorkflow } from "@/src/components/ui/test-runner-workflow";
+import { AutopilotWorkspaceWorkflow } from "@/src/components/ui/autopilot-workspace-workflow";
 import {
   LayoutGrid,
   Boxes,
@@ -41,6 +42,7 @@ export interface EmptyApplicationUIProps {
   isAppIntegration?: boolean;
   isPreviewDashboard?: boolean;
   isTestRunner?: boolean;
+  isAutopilotWorkspace?: boolean;
   onComplete?: () => void;
 }
 
@@ -59,6 +61,7 @@ export function EmptyApplicationUI({
   isAppIntegration,
   isPreviewDashboard,
   isTestRunner,
+  isAutopilotWorkspace,
   onComplete,
 }: EmptyApplicationUIProps) {
   const isSandbox = isCloudSandbox || title === "Cloud Sandbox" || badge === "Cloud Sandbox";
@@ -88,6 +91,10 @@ export function EmptyApplicationUI({
   const isTestRunnerFlow =
     isTestRunner ||
     title === "Test Runner";
+  const isAutopilotFlow =
+    isAutopilotWorkspace ||
+    title === "Wyrefy Autopilot" ||
+    badge === "Autopilot";
 
   const isDeployment =
     title?.toLowerCase().includes("deploy") ||
@@ -114,6 +121,8 @@ export function EmptyApplicationUI({
       ? "preview-94a.wyrefy.app/dashboard"
       : isTestRunnerFlow
       ? "wyrefy.app/test-runner"
+      : isAutopilotFlow
+      ? "wyrefy.app/autopilot"
       : isDeployment
       ? "wyrefy.app/deployment"
       : "wyrefy.app/cloudsandbox"
@@ -131,7 +140,8 @@ export function EmptyApplicationUI({
       isJira ||
       isAppIntegrationFlow ||
       isPreviewDashboardFlow ||
-      isTestRunnerFlow;
+      isTestRunnerFlow ||
+      isAutopilotFlow;
 
     if (!isInteractive) {
       const timer = setTimeout(() => {
@@ -151,6 +161,7 @@ export function EmptyApplicationUI({
     isAppIntegrationFlow,
     isPreviewDashboardFlow,
     isTestRunnerFlow,
+    isAutopilotFlow,
   ]);
   return (
     <div className="w-full h-full min-h-0 flex flex-col bg-white/95 border border-slate-200/80 rounded-2xl overflow-hidden shadow-xl shadow-slate-900/5 select-none font-sans text-slate-800">
@@ -192,7 +203,7 @@ export function EmptyApplicationUI({
       {/* ── Main Workspace Body ── */}
       <div className="flex-1 flex min-h-0 overflow-hidden bg-slate-50/50">
         {/* Left Mini Sidebar / Activity Rail (Only on non-sandbox, non-AI, non-BuildValidate, non-Git, non-Jira, and non-AppIntegration preview frames) */}
-        {!isSandbox && !isAiDevelopment && !isBuildValidation && !isGitWorkflow && !isJira && !isAppIntegrationFlow && !isPreviewDashboardFlow && !isTestRunnerFlow && (
+        {!isSandbox && !isAiDevelopment && !isBuildValidation && !isGitWorkflow && !isJira && !isAppIntegrationFlow && !isPreviewDashboardFlow && !isTestRunnerFlow && !isAutopilotFlow && (
           <div className="w-8 sm:w-10 border-r border-slate-200/80 bg-white/70 flex flex-col items-center justify-between py-2 sm:py-2.5 shrink-0">
             <div className="flex flex-col items-center gap-2 sm:gap-2.5">
               <BrandLogo className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
@@ -283,6 +294,10 @@ export function EmptyApplicationUI({
         ) : isTestRunnerFlow ? (
           <div className="flex-1 relative flex min-h-0 overflow-hidden bg-white">
             <TestRunnerWorkflow isActive={isActive} onUrlChange={setActiveUrl} onComplete={onComplete} />
+          </div>
+        ) : isAutopilotFlow ? (
+          <div className="flex-1 relative flex min-h-0 overflow-hidden bg-white">
+            <AutopilotWorkspaceWorkflow isActive={isActive} onUrlChange={setActiveUrl} onComplete={onComplete} />
           </div>
         ) : (
           <>

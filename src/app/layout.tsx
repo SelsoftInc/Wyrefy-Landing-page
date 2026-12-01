@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 
 import { AppProviders } from "@/src/app/providers";
-import { Inter, Outfit, Space_Grotesk } from "next/font/google";
+import { Inter, Newsreader, Outfit, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -105,7 +113,7 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`min-h-full antialiased ${inter.variable} ${outfit.variable} ${spaceGrotesk.variable}`}
+      className={`min-h-full antialiased ${inter.variable} ${newsreader.variable} ${outfit.variable} ${spaceGrotesk.variable}`}
     >
       <head>
         <Script

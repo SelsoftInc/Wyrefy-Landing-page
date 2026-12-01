@@ -1,6 +1,15 @@
 export { Navbar } from "./Navbar";
 export { HeroSection } from "./HeroSection";
+export { LogoMarquee } from "./LogoMarquee";
+export { ThreeWaysSection } from "./ThreeWaysSection";
+export { FeatureStorySection } from "./FeatureStorySection";
+export { PlatformTourSection } from "./PlatformTourSection";
+export { SecuritySection } from "./SecuritySection";
 export { FeaturesSection } from "./FeaturesSection";
 export { UseCasesSection } from "./UseCasesSection";
 export { PricingSection } from "./PricingSection";
+export { CustomerStoriesSection } from "./CustomerStoriesSection";
+export { QuoteWallSection } from "./QuoteWallSection";
+export { FaqSection } from "./FaqSection";
+export { CtaBandSection } from "./CtaBandSection";
 export { Footer } from "./Footer";
