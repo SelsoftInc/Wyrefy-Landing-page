@@ -11,11 +11,15 @@ import { JiraAiAutomationWorkflow } from "@/src/components/ui/jira-ai-automation
 import { AppIntegrationWorkflow } from "@/src/components/ui/app-integration-workflow";
 import { PreviewDashboardWorkflow } from "@/src/components/ui/preview-dashboard-workflow";
 import { TestRunnerWorkflow } from "@/src/components/ui/test-runner-workflow";
+import { DEMO_STAGES, type DemoStageId } from "@/src/components/ui/wyrefy-workflow-data";
+import {
+  WyrefyInspectorPanel,
+  WyrefyWorkflowCanvas,
+} from "@/src/components/ui/wyrefy-workflow-canvas";
 import {
   LayoutGrid,
   Boxes,
   MessageSquare,
-  Sparkles,
   Settings,
   Laptop,
   Tablet,
@@ -47,8 +51,10 @@ export interface EmptyApplicationUIProps {
 export function EmptyApplicationUI({
   title = "Lightning Fast Sandboxes",
   badge = "Instant Setup",
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   subtitle = "Launch fully isolated, secure development environments in milliseconds.",
-  icon: Icon,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  icon: _Icon,
   isActive = true,
   isCloudSandbox,
   isTechFreedom,
@@ -92,6 +98,11 @@ export function EmptyApplicationUI({
   const isDeployment =
     title?.toLowerCase().includes("deploy") ||
     badge?.toLowerCase().includes("deploy");
+
+  const [viewportMode, setViewportMode] = useState<"desktop" | "tablet" | "mobile">("desktop");
+  const [activeStageId, setActiveStageId] = useState<DemoStageId>("plan");
+  const currentDemoStage =
+    DEMO_STAGES.find((stage) => stage.id === activeStageId) ?? DEMO_STAGES[0];
 
   const [activeUrl, setActiveUrl] = useState(
     isSandbox
@@ -177,15 +188,42 @@ export function EmptyApplicationUI({
 
         {/* Viewport switchers */}
         <div className="hidden sm:flex items-center gap-1 text-slate-400 shrink-0">
-          <div className="p-1 rounded text-slate-600 bg-slate-200/60">
+          <button
+            type="button"
+            onClick={() => setViewportMode("desktop")}
+            aria-label="Desktop preview"
+            className={`p-1 rounded transition-colors cursor-pointer ${
+              viewportMode === "desktop"
+                ? "text-slate-700 bg-slate-200/70"
+                : "hover:text-slate-600"
+            }`}
+          >
             <Laptop className="w-3.5 h-3.5" />
-          </div>
-          <div className="p-1 rounded hover:text-slate-600">
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewportMode("tablet")}
+            aria-label="Tablet preview"
+            className={`p-1 rounded transition-colors cursor-pointer ${
+              viewportMode === "tablet"
+                ? "text-slate-700 bg-slate-200/70"
+                : "hover:text-slate-600"
+            }`}
+          >
             <Tablet className="w-3.5 h-3.5" />
-          </div>
-          <div className="p-1 rounded hover:text-slate-600">
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewportMode("mobile")}
+            aria-label="Mobile preview"
+            className={`p-1 rounded transition-colors cursor-pointer ${
+              viewportMode === "mobile"
+                ? "text-slate-700 bg-slate-200/70"
+                : "hover:text-slate-600"
+            }`}
+          >
             <Smartphone className="w-3.5 h-3.5" />
-          </div>
+          </button>
         </div>
       </div>
 
@@ -285,78 +323,27 @@ export function EmptyApplicationUI({
             <TestRunnerWorkflow isActive={isActive} onUrlChange={setActiveUrl} onComplete={onComplete} />
           </div>
         ) : (
-          <>
-            <div className="flex-1 relative flex flex-col items-center justify-center overflow-hidden p-2 sm:p-3 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] bg-[size:16px_16px]">
-              {/* Subtle Ambient Grid glow */}
-              <div className="absolute inset-0 bg-radial from-blue-500/5 via-transparent to-transparent pointer-events-none" />
+          <div className="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden">
+            <WyrefyWorkflowCanvas
+              activeStageId={activeStageId}
+              onStageChange={setActiveStageId}
+              onUrlChange={setActiveUrl}
+              isActive={isActive}
+              viewportMode={viewportMode}
+            />
 
-              {/* Empty Artboard Frame */}
-              <div className="relative z-10 w-full max-w-[320px] sm:max-w-[350px] rounded-xl border-2 border-dashed border-slate-300/80 bg-white/95 p-3 sm:p-4 shadow-xs backdrop-blur-xs flex flex-col items-center text-center transition-all duration-300">
-                {/* Feature Mode Badge */}
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-slate-200 bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1.5 shadow-2xs">
-                  {Icon && <Icon className="w-3.5 h-3.5 text-blue-600 shrink-0" />}
-                  <span>{badge}</span>
-                </div>
+            {/* Right Interactive Inspector Panel (Desktop) */}
+            <WyrefyInspectorPanel
+              stage={currentDemoStage}
+              className="hidden md:flex w-56 lg:w-60 border-l border-slate-200/80 shrink-0"
+            />
 
-                {/* Empty Canvas Placeholder Graphic */}
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-50/80 border border-blue-200/60 flex items-center justify-center mb-1.5 text-blue-600 shadow-inner">
-                  <Sparkles className="w-4 h-4 text-blue-500" />
-                </div>
-
-                <h4 className="text-xs sm:text-sm font-bold text-slate-900 tracking-tight mb-0.5">
-                  {title}
-                </h4>
-                <p className="text-[10px] sm:text-[11px] text-slate-500 leading-relaxed max-w-[260px] mb-2">
-                  {subtitle}
-                </p>
-
-                {/* Empty wireframe placeholder guides */}
-                <div className="w-full flex flex-col gap-1 pt-2 border-t border-slate-100">
-                  <div className="w-full h-1 rounded-full bg-slate-100" />
-                  <div className="w-2/3 h-1 rounded-full bg-slate-100" />
-                </div>
-              </div>
-
-              {/* Bottom Floating Prompt Bar */}
-              <div className="relative z-10 w-full max-w-[300px] sm:max-w-[340px] mt-2 bg-white/95 border border-slate-200 rounded-full px-3 py-1 shadow-sm flex items-center justify-between gap-2 backdrop-blur-sm">
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <Sparkles className="w-3 h-3 text-blue-600 shrink-0" />
-                  <span className="text-[11px] text-slate-400 font-medium truncate">
-                    Describe component or drop Figma link...
-                  </span>
-                </div>
-                <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[9px] font-mono text-slate-400 bg-slate-100 border border-slate-200 rounded">
-                  ⌘K
-                </kbd>
-              </div>
-            </div>
-
-            {/* Right Slim Inspector Panel (Visible on static frames) */}
-            <div className="hidden md:flex w-28 lg:w-32 border-l border-slate-200/80 bg-white/70 flex-col p-3 text-[10px] font-medium text-slate-400 space-y-3 shrink-0">
-              <div className="font-bold uppercase tracking-wider text-slate-500 text-[9px]">
-                Inspector
-              </div>
-              <div className="space-y-1.5">
-                <div className="flex justify-between text-slate-500">
-                  <span>Canvas</span>
-                  <span className="font-mono text-slate-700">100%</span>
-                </div>
-                <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                  <div className="w-full h-full bg-blue-500" />
-                </div>
-              </div>
-              <div className="space-y-1.5 pt-2 border-t border-slate-100">
-                <div className="flex justify-between text-slate-500">
-                  <span>Mode</span>
-                  <span className="font-mono text-slate-700">Live</span>
-                </div>
-                <div className="flex justify-between text-slate-500">
-                  <span>Status</span>
-                  <span className="font-mono text-emerald-600">Clean</span>
-                </div>
-              </div>
-            </div>
-          </>
+            {/* Mobile Accessible Stage Inspector */}
+            <WyrefyInspectorPanel
+              stage={currentDemoStage}
+              className="flex md:hidden border-t border-slate-200/80 max-h-48 shrink-0"
+            />
+          </div>
         )}
       </div>
     </div>

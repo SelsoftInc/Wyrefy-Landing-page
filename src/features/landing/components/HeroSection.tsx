@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-
-const HERO_VIDEO_SRC =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4";
+import { ArrowRight, Sparkles } from "lucide-react";
+import { EmptyApplicationUI } from "@/src/components/ui/empty-application-ui";
 
 export function HeroSection({
   onAction,
@@ -13,70 +11,73 @@ export function HeroSection({
   onAction: () => void;
   startTyping?: boolean;
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || typeof window === "undefined") return;
-
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const syncPlayback = () => {
-      if (mediaQuery.matches) {
-        video.pause();
-      } else {
-        video.play().catch(() => {
-          // Autoplay may be blocked by browser policy; keep silent.
-        });
-      }
-    };
-
-    syncPlayback();
-    mediaQuery.addEventListener("change", syncPlayback);
-    return () => mediaQuery.removeEventListener("change", syncPlayback);
-  }, []);
-
   return (
     <section
       aria-label="Wyrefy Hero"
-      className="relative w-full min-h-[100svh] overflow-hidden bg-[#040b18] flex flex-col items-center justify-center"
+      className="relative w-full bg-white text-slate-950 pt-32 sm:pt-36 lg:pt-40 pb-16 sm:pb-24"
       style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
     >
-      <video
-        ref={videoRef}
-        src={HERO_VIDEO_SRC}
-        autoPlay
-        loop
-        muted
-        playsInline
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover z-0"
-      />
+      <div className="max-w-[1360px] mx-auto px-6 sm:px-8 md:px-12 lg:px-16">
+        {/* Left-aligned Editorial Hero Copy */}
+        <div className="max-w-3xl">
+          <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.03em] leading-[1.06] text-slate-950">
+            Build with <span className="text-blue-600">Wyrefy.</span>
+          </h1>
 
-      <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 pt-28 pb-24 max-w-7xl mx-auto">
-        <h1
-          className="text-5xl/[0.95] sm:text-7xl/[0.95] md:text-8xl/[0.95] tracking-[-2.46px] max-w-6xl font-normal text-white animate-fade-rise"
-          style={{
-            fontFamily: "var(--font-display), 'Instrument Serif', serif",
-          }}
+          <p className="mt-5 text-base sm:text-[17px] leading-relaxed text-slate-500 max-w-2xl">
+            From idea to deployment, everything you need to create, test, and
+            launch applications with Wyrefy.
+          </p>
+
+          <div className="mt-7">
+            <button
+              type="button"
+              onClick={onAction}
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 px-5 py-3 text-sm font-medium text-white shadow-[0_6px_18px_rgba(14,165,233,0.28)] transition-all hover:from-sky-600 hover:to-blue-700 hover:shadow-[0_8px_24px_rgba(14,165,233,0.42)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 cursor-pointer"
+            >
+              <span>Start building</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* UI Showcase Stage — Light Sky & Architectural Grid Backdrop */}
+        <div
+          className="relative mt-10 sm:mt-12 rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 bg-[#eef5ff] p-2.5 sm:p-4 lg:p-5 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.12)]"
         >
-          Imagine{" "}
-          <span className="text-sky-200/80">without limits.</span> Create{" "}
-          <span className="text-sky-200/80">without boundaries.</span>
-        </h1>
+          {/* Light Atmospheric Studio Background */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 68% 58% at 14% 16%, rgba(147, 197, 253, 0.55), transparent 68%), radial-gradient(ellipse 58% 52% at 86% 18%, rgba(186, 230, 253, 0.6), transparent 66%), radial-gradient(ellipse 64% 54% at 52% 94%, rgba(199, 210, 254, 0.5), transparent 70%), linear-gradient(145deg, #f5f9ff 0%, #eaf2ff 50%, #f0f7ff 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-0 opacity-80"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(15,23,42,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.045) 1px, transparent 1px)",
+              backgroundSize: "32px 32px",
+              maskImage:
+                "radial-gradient(ellipse 85% 85% at 50% 50%, black 45%, transparent 100%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 85% 85% at 50% 50%, black 45%, transparent 100%)",
+            }}
+          />
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/30 to-transparent" />
 
-        <p className="text-sky-100/85 text-base sm:text-lg max-w-2xl mt-8 leading-relaxed animate-fade-rise-delay">
-          Turn simple thoughts into real applications with intelligent tools
-          that help you plan, build, refine, and launch.
-        </p>
-
-        <button
-          type="button"
-          onClick={onAction}
-          className="liquid-glass rounded-full px-14 py-5 text-base font-medium text-white mt-12 cursor-pointer transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#040b18] animate-fade-rise-delay-2"
-        >
-          Start building
-        </button>
+          {/* Existing Wyrefy UI Screen Element */}
+          <div className="relative z-10 w-full min-h-[600px] sm:h-[680px] lg:h-[740px]">
+            <EmptyApplicationUI
+              title="Wyrefy AI Workspace"
+              badge="AI Workspace"
+              subtitle="From idea to deployment — plan, generate, test, and launch live applications."
+              icon={Sparkles}
+              isActive={true}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );
